@@ -4,6 +4,7 @@ import software.ulpgc.katas.architecture.CommandExecutor;
 import software.ulpgc.katas.architecture.CommandRegistry;
 import software.ulpgc.katas.architecture.commands.FactorialCommand;
 import software.ulpgc.katas.architecture.commands.FibonacciCommand;
+import software.ulpgc.katas.architecture.commands.MediaCommand;
 
 import software.ulpgc.katas.infrastructure.ConsoleAdapter;
 
@@ -14,6 +15,7 @@ public class Main {
         CommandRegistry registry = new CommandRegistry();
         registry.register("factorial", new FactorialCommand());
         registry.register("fibonacci", new FibonacciCommand());
+        registry.register("media", new MediaCommand());
 
         ConsoleAdapter console = new ConsoleAdapter(new CommandExecutor(registry));
         String line = args.length == 0 ? readLine() : String.join(" ", args);
